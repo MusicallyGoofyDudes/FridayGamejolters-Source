@@ -4,6 +4,9 @@ import funkin.util.SortUtil;
 import funkin.ui.story.Level;
 import funkin.util.tools.ISingleton;
 import funkin.data.DefaultRegistryImpl;
+import funkin.assets.Assets;
+
+using StringTools;
 
 @:nullSafety
 class LevelRegistry extends BaseRegistry<Level, LevelData, LevelEntryParams> implements ISingleton implements DefaultRegistryImpl
@@ -134,12 +137,36 @@ class LevelRegistry extends BaseRegistry<Level, LevelData, LevelEntryParams> imp
    */
   public function listSortedLevelIds():Array<String>
   {
-    var result:Array<String> = listEntryIds();
-    result.sort(SortUtil.defaultsThenAlphabetically.bind(listBaseGameEntryIds()));
-    return result;
+    var weekList:String = '';
+    for (id in listBaseGameEntryIds()) {
+      weekList += '$id\n';
+    }
+    trace(weekList);
+
+    var t = Assets.listInPath('ui/story-mode/levels/levelOrder.txt', TEXT);
+    for (_file in t) {
+      var file = _file.toString().trim();
+      trace(file);
+
+      var shouldPushToList:Bool = true;
+      for (i in 0... file.length) {
+        if (file.charAt(i) == '#' || file.trim() == '') {
+          shouldPushToList = false;
+          continue;
+        }
+      }
+
+      if (shouldPushToList) {
+        weekList += file + '\n';
+      }
+    }
+
+    return weekList.split('\n');
   }
 }
 
+// NOTE: This is a fucking butt-ugly hack!
+// That is bad!
 typedef LevelEntryParams =
 {
 }
