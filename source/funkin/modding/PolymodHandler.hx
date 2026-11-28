@@ -758,6 +758,7 @@ class PolymodHandler
     var result = Polymod.getDefaultIgnoreList();
 
     result.push('.vscode');
+    result.push('.haxelib');
     result.push('.idea');
     result.push('.git');
     result.push('.gitignore');

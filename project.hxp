@@ -281,6 +281,13 @@ class Project extends HXProject
   //
 
   /**
+   * `-DMGD_FEATURE_GAMEJOLT`
+   * If this flag is enabled, the game will reduce application volume, when lost focus.
+   * Allowed only on Desktop targets.
+   */
+  static final MGD_FEATURE_GAMEJOLT:FeatureFlag = "MGD_FEATURE_GAMEJOLT";
+
+  /**
    * `-DFEATURE_COMPRESSED_TEXTURES`
    * If this flag is enabled, ASTC compressed textures will be used over uncompressed PNGs.
    * Compressed ASTC textures provide lower memory usage but at the cost of a slightly higher files size & more GPU usage.
@@ -1015,6 +1022,10 @@ class Project extends HXProject
     // FEATURE FLAGS
     //
 
+    // MGD stuff.
+    MGD_FEATURE_GAMEJOLT.apply(this, true);
+
+
     // Should be true on all builds.
     FEATURE_FUNKVIS.apply(this, true);
     FEATURE_LOG_TRACE.apply(this, true);
@@ -1682,6 +1693,9 @@ class Project extends HXProject
     {
       addHaxelib('extension-agesignals'); // WebView Extension
     }
+
+    if (MGD_FEATURE_GAMEJOLT.isEnabled(this))
+      addHaxelib('hxgamejolt-api');
   }
 
   function configureAssets()

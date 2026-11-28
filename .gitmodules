@@ -5,3 +5,6 @@
 	path = art
 	url = https://github.com/FunkinCrew/Funkin.art
 	shallow = true
+[submodule "example_mods/FridayGamejolters-VSLICEPACK"]
+	path = example_mods/FridayGamejolters-VSLICEPACK
+	url = https://github.com/MusicallyGoofyDudes/FridayGamejolters-VSLICEPACK
