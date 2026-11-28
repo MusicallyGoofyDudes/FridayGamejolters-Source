@@ -130,6 +130,19 @@ class LevelRegistry extends BaseRegistry<Level, LevelData, LevelEntryParams> imp
     ];
   }
 
+  public function getIdsFromLevelOrder(file:String):Array<String> {
+    var ids:Array<String> = [];
+
+    for (line in file.split('\n')) {
+      if (line.startsWith('#') || line.trim() == '')
+        continue;
+
+      ids.push(line);
+    }
+
+    return ids;
+  }
+
   /**
    * A list of all the story weeks in the game, in order.
    * Modded levels are in alphabetical order at the end of the list.
@@ -137,31 +150,25 @@ class LevelRegistry extends BaseRegistry<Level, LevelData, LevelEntryParams> imp
    */
   public function listSortedLevelIds():Array<String>
   {
-    var weekList:String = '';
-    for (id in listBaseGameEntryIds()) {
-      weekList += '$id\n';
-    }
-    trace(weekList);
+    var weekList:Array<String> = [];
+    for (id in listBaseGameEntryIds())
+      weekList.push(id);
 
     var t = Assets.listInPath('ui/story-mode/levels/levelOrder.txt', TEXT);
-    for (_file in t) {
-      var file = _file.toString().trim();
-      trace(file);
-
-      var shouldPushToList:Bool = true;
-      for (i in 0... file.length) {
-        if (file.charAt(i) == '#' || file.trim() == '') {
-          shouldPushToList = false;
-          continue;
-        }
-      }
-
-      if (shouldPushToList) {
-        weekList += file + '\n';
+    for (path in t) {
+      var ids = getIdsFromLevelOrder(Assets.getText(path));
+      for (id in ids) {
+        if (!weekList.contains(id))
+          weekList.push(id);
       }
     }
 
-    return weekList.split('\n');
+    for (id in listEntryIds()) {
+      if (!weekList.contains(id))
+        weekList.push(id);
+    }
+
+    return weekList;
   }
 }
 
