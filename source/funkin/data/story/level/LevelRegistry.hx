@@ -156,7 +156,8 @@ class LevelRegistry extends BaseRegistry<Level, LevelData, LevelEntryParams> imp
 
     var t = Assets.listInPath('ui/story-mode/levels/levelOrder.txt', TEXT);
     for (path in t) {
-      var ids = getIdsFromLevelOrder(Assets.getText(path));
+      // Carriage return characters should be fucking outlawed.
+      var ids = getIdsFromLevelOrder(Assets.getText(path).replace('\r', ''));
       for (id in ids) {
         if (!weekList.contains(id))
           weekList.push(id);
