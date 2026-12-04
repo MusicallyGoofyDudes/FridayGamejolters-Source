@@ -145,7 +145,7 @@ try {
 	Write-Host "  $($Classes.Count) class(es): $($Classes -join ', ')"
 
 	Push-Location $root
-	try { haxe $generated } finally { Pop-Location }
+	try { haxe $generated -D MGD_SOURCE } finally { Pop-Location }
 	if ($LASTEXITCODE -ne 0) { Write-Error "haxe failed with exit code $LASTEXITCODE" }
 
 	if (-not (Test-Path $Output)) { Write-Error "haxe reported success but produced no $Output" }

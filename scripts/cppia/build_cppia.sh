@@ -144,7 +144,7 @@ fi
 echo "Building $OUTPUT from $SCRIPT_DIR"
 echo "  ${#CLASSES[@]} class(es): ${CLASSES[*]}"
 
-(cd "$ROOT" && haxe "$GENERATED")
+(cd "$ROOT" && haxe "$GENERATED" -D MGD_SOURCE)
 
 if [ ! -f "$OUTPUT" ]; then
 	echo "haxe reported success but produced no $OUTPUT" >&2
