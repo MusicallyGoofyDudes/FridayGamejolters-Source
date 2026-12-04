@@ -281,11 +281,11 @@ class Project extends HXProject
   //
 
   /**
-   * `-DMGD_FEATURE_GAMEJOLT`
+   * `-DMGD_SOURCE`
    * If this flag is enabled, the game will reduce application volume, when lost focus.
    * Allowed only on Desktop targets.
    */
-  static final MGD_FEATURE_GAMEJOLT:FeatureFlag = "MGD_FEATURE_GAMEJOLT";
+  static final MGD_SOURCE:FeatureFlag = "MGD_SOURCE";
 
   /**
    * `-DFEATURE_COMPRESSED_TEXTURES`
@@ -1023,7 +1023,7 @@ class Project extends HXProject
     //
 
     // MGD stuff.
-    MGD_FEATURE_GAMEJOLT.apply(this, true);
+    MGD_SOURCE.apply(this, true);
 
 
     // Should be true on all builds.
@@ -1694,7 +1694,7 @@ class Project extends HXProject
       addHaxelib('extension-agesignals'); // WebView Extension
     }
 
-    if (MGD_FEATURE_GAMEJOLT.isEnabled(this))
+    if (MGD_SOURCE.isEnabled(this))
       addHaxelib('hxgamejolt-api');
   }
 
